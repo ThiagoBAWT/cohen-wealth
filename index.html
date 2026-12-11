@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cohen Wealth | Patrimônio que transcende gerações</title>
+<meta name="description" content="Planejamento financeiro e patrimonial para famílias e empresas com vida financeira no Brasil e no exterior. Escritório Wealth Powered by AWT.">
+<meta name="theme-color" content="#0f1b3d">
+<link rel="icon" type="image/svg+xml" href="cohen-wealth-icone.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Libre+Caslon+Condensed:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={corePlugins:{preflight:false}}</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{
+  --navy:#0f1b3d; --navy-up:#1b2b5c; --nevoa:#e8eef6; --ceu:#a9c6ee; --ceu-claro:#d0dff3;
+  --jacaranda:#54202a; --mata:#1c4740; --couro:#b8713f; --branco:#fff; --tinta:#33405f;
+  --serif:'Libre Caslon Condensed','Libre Caslon Text',Georgia,serif;
+  --sans:'Albert Sans',system-ui,sans-serif;
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:clamp(88px,10vw,144px);
+  --gut:clamp(20px,5vw,80px);
+  --mola:cubic-bezier(.22,1.2,.36,1); --sai:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.7;color:var(--tinta);background:var(--nevoa);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ceu);outline-offset:4px;border-radius:6px}
+.claro :focus-visible{outline-color:var(--navy)}
+.t-xl,.t-l,.t-m{font-family:var(--serif);font-weight:500;text-wrap:balance}
+.t-xl{font-size:clamp(52px,6.7vw,112px);line-height:.94;letter-spacing:-.03em}
+.t-l{font-size:clamp(40px,5vw,76px);line-height:1;letter-spacing:-.03em}
+.t-m{font-size:clamp(27px,2.3vw,35px);line-height:1.12;letter-spacing:-.015em}
+.wrap{padding-inline:var(--gut);max-width:1520px;margin-inline:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;font-weight:600;font-size:16px;line-height:1.2;text-decoration:none;white-space:nowrap;position:relative;isolation:isolate;overflow:hidden;transition:transform .45s var(--mola)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s}
+.btn:hover{transform:translateY(-2px)} .btn:hover::before{opacity:1} .btn:active{transform:translateY(0) scale(.97)}
+.btn-ceu{background:var(--ceu);color:var(--navy)} .btn-ceu::before{background:#fff}
+.btn-linha{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);color:#fff} .btn-linha::before{background:rgba(255,255,255,.14)}
+.btn-navy{background:var(--navy);color:#fff} .btn-navy::before{background:var(--navy-up)}
+
+/* nav */
+.nav{position:absolute;inset:0 0 auto;z-index:30;color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);height:104px}
+.nav img{height:52px;width:auto}
+.nav-links{display:flex;align-items:center;gap:34px;font-size:16px;font-weight:500}
+.lk{text-decoration:none;position:relative;padding:8px 0}
+.lk::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--sai)}
+.lk:hover::after{transform:scaleX(1)} .lk:active{opacity:.7}
+.nav .btn{min-height:46px;padding:0 22px}
+
+/* hero */
+.hero{position:relative;background:
+  radial-gradient(60% 80% at 22% 46%,rgba(72,110,190,.42),transparent 70%),
+  radial-gradient(50% 60% at 100% 0%,rgba(84,32,42,.5),transparent 70%),
+  radial-gradient(70% 60% at 70% 110%,rgba(28,71,64,.45),transparent 70%),var(--navy);color:#fff;overflow:hidden}
+.hero::after,.mesa::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-in{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;gap:clamp(24px,3vw,56px);padding-top:104px;min-height:min(760px,calc(100svh - 148px));position:relative;z-index:1}
+.letra{width:100%;max-width:min(660px,66svh);justify-self:center;overflow:visible;display:block}
+.letra g.s{transition:transform .7s var(--mola)}
+.letra g.e{animation:chega 1.2s var(--sai) both;animation-delay:calc(var(--i)*110ms + 100ms)}
+.letra g.s:hover{transform:translate(calc(var(--dx)*4px),calc(var(--dy)*4px))}
+@keyframes chega{from{opacity:0;transform:translate(calc(var(--dx)*26px),calc(var(--dy)*26px))}}
+.hero-tx{padding-block:var(--s3)}
+.hero-tx>*{animation:sobe 1s var(--sai) both}
+.hero-tx>:nth-child(2){animation-delay:.12s}.hero-tx>:nth-child(3){animation-delay:.24s}.hero-tx>:nth-child(4){animation-delay:.36s}
+@keyframes sobe{from{opacity:0;transform:translateY(26px)}}
+.selo{font-weight:500;color:var(--ceu);margin-bottom:var(--s3)}
+.hero-tx .lead{font-size:clamp(18px,1.4vw,21px);line-height:1.6;color:#dbe4f5;max-width:34em;margin:36px 0 34px}
+.acoes{display:flex;flex-wrap:wrap;gap:14px}
+.aviso{position:relative;z-index:1;background:var(--ceu-claro);color:var(--navy)}
+.aviso .wrap{display:grid;gap:4px;padding-block:22px}
+.aviso p{font-size:16px;line-height:1.55}
+.aviso a{font-weight:600;text-underline-offset:4px}
+.aviso a:hover,.rod a:hover{text-decoration-thickness:2px}.aviso a:active,.rod a:active{opacity:.7}
+
+/* missão: texto ao centro, fotos sangrando nas duas bordas */
+.missao{position:relative;padding-block:var(--s6);display:grid;grid-template-columns:minmax(0,23fr) minmax(0,54fr) minmax(0,23fr);align-items:center;gap:clamp(24px,4vw,72px);background:radial-gradient(50% 60% at 50% 0,#fff,transparent 75%),var(--nevoa)}
+.foto{position:relative;overflow:hidden;isolation:isolate;background:var(--navy)}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--sai)}
+.foto::before{content:"";position:absolute;inset:0;z-index:1;background:var(--tom,#b9cbe8);mix-blend-mode:multiply;opacity:.34;pointer-events:none}
+.foto::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(10,18,42,.62),transparent 55%);pointer-events:none}
+.foto:hover img{transform:scale(1.045)}
+.missao .foto{height:clamp(380px,42vw,620px)}
+.missao .foto:first-child{border-radius:0 28px 28px 0;transform:translateY(-36px)}
+.missao .foto:last-child{border-radius:28px 0 0 28px;transform:translateY(36px)}
+.missao-tx{text-align:center;color:var(--navy)}
+.missao-tx p{max-width:33em;margin:var(--s4) auto 0;color:var(--tinta);font-size:18px}
+
+/* mesa do conselho */
+.mesa{position:relative;color:#fff;background:var(--navy);overflow:hidden;height:clamp(780px,100svh,960px)}
+.fundo{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.fundo.on{opacity:1}
+.mesa canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;z-index:2}
+.mesa canvas:active{cursor:grabbing}
+.mesa-top{position:absolute;z-index:3;top:clamp(56px,7vw,88px);left:0;right:0;pointer-events:none}
+.mesa-top .wrap{display:grid;grid-template-columns:7fr 4fr;gap:var(--s4);align-items:end;justify-content:space-between}
+.mesa-top p{color:#dbe4f5;max-width:30em}
+.lugar{position:absolute;z-index:3;left:max(var(--gut),calc((100vw - 1520px)/2 + var(--gut)));bottom:clamp(40px,5vw,64px);width:min(420px,calc(100vw - 2*var(--gut)));padding:30px 32px 26px;border-radius:24px;background:linear-gradient(140deg,rgba(255,255,255,.2),rgba(255,255,255,.07));backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 4px 12px rgba(6,10,26,.2),0 30px 60px -20px rgba(6,10,26,.55)}
+.lugar-pilha{display:grid}
+.lugar-pilha>div{grid-area:1/1;opacity:0;transform:translateY(12px);visibility:hidden;transition:opacity .45s,transform .6s var(--sai),visibility 0s .45s}
+.lugar-pilha>.on{opacity:1;transform:none;visibility:visible;transition-delay:.1s,.1s,0s}
+.lugar-pilha p{margin-top:12px;color:#e6edf9;font-size:17px;line-height:1.6}
+.lugar-nav{display:flex;gap:10px;margin-top:22px}
+.seta{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);transition:transform .4s var(--mola),opacity .2s}
+.seta:hover{transform:scale(1.1)} .seta:active{transform:scale(.93);opacity:.8}
+.assentos{position:absolute;z-index:3;right:max(var(--gut),calc((100vw - 1520px)/2 + var(--gut)));bottom:clamp(40px,5vw,64px);text-align:right}
+.assentos button{display:block;margin-left:auto;padding:6px 0;font-size:17px;font-weight:500;opacity:.62;transition:opacity .3s,transform .5s var(--mola)}
+.assentos button:hover{opacity:1;transform:translateX(-6px)} .assentos button:active{opacity:.75}
+.assentos button[aria-pressed=true]{opacity:1;color:var(--ceu)}
+
+/* especialidades: portas de correr */
+.esp{background:#fff;padding-block:var(--s6)}
+.cab{display:grid;grid-template-columns:7fr 4fr;gap:var(--s4);align-items:end;margin-bottom:var(--s5);color:var(--navy)}
+.cab p{color:var(--tinta)}
+.portas{position:relative;height:580px;border-radius:28px;overflow:hidden;background:var(--navy);box-shadow:0 2px 6px rgba(15,27,61,.08),0 40px 80px -36px rgba(15,27,61,.5)}
+.porta{position:absolute;inset:0 auto 0 0;width:var(--aberta,70%);color:#fff;transform:translateX(var(--x,0));transition:transform .95s var(--sai);box-shadow:-18px 0 40px -14px rgba(8,14,34,.55);overflow:hidden}
+.porta .foto{position:absolute;inset:0}
+.porta .foto::before{opacity:.72}
+.porta .foto::after{background:linear-gradient(to top,rgba(8,14,34,.86),rgba(8,14,34,.12) 62%)}
+.porta:hover .foto img{transform:scale(1.04)}
+.porta-bt{position:absolute;inset:0;z-index:3;text-align:left;width:100%}
+.porta-bt:focus-visible{outline-offset:-8px;outline-color:var(--ceu);border-radius:28px}
+.porta-v{position:absolute;left:0;bottom:34px;width:var(--fresta,104px);display:flex;justify-content:center;transition:opacity .4s}
+.porta-v span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--serif);font-size:27px;line-height:1.1;white-space:nowrap}
+.porta-c{position:absolute;left:44px;right:44px;bottom:38px;max-width:560px;opacity:0;transform:translateY(18px);transition:opacity .4s,transform .7s var(--sai)}
+.porta-c p{margin-top:12px;font-size:19px;line-height:1.55;color:#e8eefa}
+.porta.on .porta-c{opacity:1;transform:none;transition-delay:.25s}
+.porta.on .porta-v{opacity:0}
+.nota{margin-top:var(--s4);max-width:62em}
+
+/* estratégia: zigue-zague */
+.estr{background:radial-gradient(60% 40% at 90% 0,#fff,transparent 70%),var(--ceu-claro);padding-block:var(--s6);color:var(--navy)}
+.estr-cab{text-align:center;max-width:980px;margin:0 auto var(--s5)}
+.estr-cab p{max-width:36em;margin:var(--s3) auto 0;color:var(--tinta)}
+.zig{position:relative;display:grid;gap:clamp(28px,3.4vw,52px);max-width:1240px;margin-inline:auto}
+.zig::before{content:"";position:absolute;left:50%;top:40px;bottom:40px;width:2px;margin-left:-1px;background:rgba(15,27,61,.2)}
+.passo{display:grid;grid-template-columns:1fr 92px 1fr;align-items:center}
+.passo .foto{height:290px;border-radius:24px}
+.passo .pto{grid-column:2;grid-row:1;justify-self:center;width:56px;height:56px;position:relative;z-index:1;background:var(--ceu-claro);border-radius:50%;display:grid;place-items:center}
+.passo .pto svg{width:46px;height:46px}
+.passo>div:last-child{padding:var(--s3)}
+.passo p{margin-top:12px;color:var(--tinta);max-width:30em}
+.passo:nth-child(odd) .foto{grid-column:1;grid-row:1}
+.passo:nth-child(odd)>div:last-child{grid-column:3;grid-row:1}
+.passo:nth-child(even) .foto{grid-column:3;grid-row:1}
+.passo:nth-child(even)>div:last-child{grid-column:1;grid-row:1;text-align:right}
+.passo:nth-child(even) p{margin-left:auto}
+
+/* público: faixa infinita */
+.pub{background:radial-gradient(60% 80% at 10% 0,rgba(184,113,63,.34),transparent 70%),var(--jacaranda);color:#fff;padding-block:var(--s6);overflow:hidden}
+.pub .cab{color:#fff}.pub .cab p{color:#f2dfe0}
+.faixa{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:0}
+.faixa.pega{cursor:grabbing}
+.trilho{display:flex;width:max-content;will-change:transform}
+.quadro{flex:none;margin-right:28px;width:var(--l,440px)}
+.quadro .foto{height:400px;border-radius:24px;--tom:#e3b9a2}
+.quadro h3{margin-top:22px}
+.quadro p{margin-top:8px;color:#f2dfe0;max-width:27em}
+
+/* fundador */
+.fund{background:#fff;padding-block:var(--s6);color:var(--navy)}
+.fund-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s4) clamp(40px,6vw,104px);align-items:center}
+.retrato{height:clamp(420px,46vw,660px);border-radius:28px;box-shadow:0 2px 6px rgba(15,27,61,.1),0 44px 80px -40px rgba(15,27,61,.55)}
+.retrato img{object-position:52% 20%}
+.retrato::before{opacity:.1}
+.retrato::after{background:linear-gradient(to top,rgba(15,27,61,.3),transparent 35%)}
+.fund .nome{font-family:var(--serif);font-weight:500;font-size:clamp(72px,9.6vw,152px);line-height:.86;letter-spacing:-.04em}
+.fund .nome span{display:block}.fund .nome span+span{color:var(--couro)}
+.fund-tx{padding-top:var(--s4);max-width:36em}
+.fund-tx p+p{margin-top:var(--s2)}
+.fund-tx .t-m{margin-bottom:var(--s3)}
+.fund-tx .btn{margin-top:var(--s4)}
+.tripe{display:grid;grid-template-columns:5fr 7fr;border-radius:28px;overflow:hidden;margin-top:var(--s5)}
+.tripe>div{padding:clamp(28px,3.6vw,56px)}
+.visao{background:var(--mata);color:#fff}
+.visao p{margin-top:var(--s2);color:#dcebe6}
+.valores{background:var(--nevoa);display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
+.valores p{margin-top:10px;color:var(--tinta)}
+
+/* cta + rodapé */
+.cta{position:relative;color:#fff;min-height:660px;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden;background:var(--navy)}
+.cta>.foto{position:absolute;inset:0;z-index:-1;--tom:#8fa9d8}
+.cta>.foto::before{opacity:.6}
+.cta>.foto::after{background:linear-gradient(to top,rgba(15,27,61,.96) 4%,rgba(15,27,61,.5) 46%,transparent 80%)}
+.cta>.foto img{object-position:50% 32%}
+.cta .wrap{width:100%;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s4) clamp(40px,5vw,88px);align-items:end;padding-block:clamp(56px,6vw,88px)}
+.cta-tx p{color:#e0e8f7;margin-top:var(--s3);font-size:19px;max-width:30em}
+.pauta{background:#fff;color:var(--navy);border-radius:28px;padding:clamp(24px,2.6vw,38px);box-shadow:0 4px 14px rgba(8,14,34,.2),0 50px 90px -30px rgba(8,14,34,.7)}
+.campo{border:0;margin:18px 0 0;padding:0;min-width:0}
+.campo label[for],.campo legend{display:block;font-size:16px;font-weight:600;line-height:1.4;margin-bottom:7px;padding:0}
+.campo small{font-size:inherit;font-weight:400;color:#56627f}
+.inp{display:block;width:100%;min-height:50px;font:inherit;font-size:17px;line-height:1.5;color:var(--navy);background-color:var(--nevoa);border:1.5px solid #8d9ab8;border-radius:14px;padding:11px 16px}
+.inp:hover{border-color:var(--navy)}
+.inp:focus-visible{outline:3px solid #5f8fd6;outline-offset:1px;border-radius:14px}
+.inp[aria-invalid=true]{border-color:#a3262f}
+select.inp{appearance:none;cursor:pointer;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%230f1b3d' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+textarea.inp{resize:vertical;min-height:78px}
+.erro{color:#a3262f;font-size:16px;line-height:1.4;margin-top:7px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:46px;border-radius:999px;border:1.5px solid #8d9ab8;font-size:16px;font-weight:500;transition:transform .35s var(--mola)}
+.seg label:hover span{border-color:var(--navy);transform:translateY(-1px)}
+.seg label:active span{transform:scale(.96)}
+.seg input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.seg input:focus-visible+span{outline:3px solid #5f8fd6;outline-offset:2px}
+.previa{margin-top:20px;padding:15px 18px;border-radius:4px 18px 18px 18px;background:#dff0e6;color:#173a33;font-size:16px;line-height:1.5}
+.previa b{font-weight:600}
+.previa p{white-space:pre-line;overflow-wrap:anywhere;margin-top:3px}
+.envia{width:100%;margin-top:18px}
+.priv{text-align:center;font-size:16px;margin-top:10px;color:#56627f}
+.feito{margin-top:14px;padding-top:14px;border-top:1px solid #c9d3e6;font-size:16px;line-height:1.5}
+.feito a,.feito button{font-weight:600;text-decoration:underline;text-underline-offset:4px;margin-right:18px;padding:6px 0}
+.feito a:hover,.feito button:hover{text-decoration-thickness:2px}.feito a:active,.feito button:active{opacity:.7}
+.rod{background:var(--navy);color:#d5dff2;padding-block:var(--s5) var(--s4)}
+.rod-g{display:grid;grid-template-columns:4fr 3fr 4fr;gap:var(--s4);padding-bottom:var(--s4)}
+.rod img{height:66px;width:auto}
+.rod li+li{margin-top:6px}
+.rod a{text-underline-offset:4px;overflow-wrap:anywhere}
+.rod .av{border-top:1px solid rgba(255,255,255,.2);padding-top:var(--s4);font-size:16px;line-height:1.65}
+.rod .av p+p{margin-top:12px}
+
+@media (max-width:960px){
+  .nav-links .lk{display:none}
+  .nav .wrap{height:84px}.nav img{height:42px}
+  .hero-in{grid-template-columns:1fr;padding-top:96px;gap:0;min-height:0}
+  .letra{max-width:min(400px,86vw)}
+  .aviso .wrap,.cab,.mesa-top .wrap,.fund-g,.tripe,.cta .wrap,.rod-g{grid-template-columns:minmax(0,1fr)}
+  .missao{grid-template-columns:1fr 1fr;gap:var(--s4) 16px}
+  .missao-tx{grid-column:1/-1;grid-row:1;padding-inline:var(--gut)}
+  .missao .foto{height:300px}
+  .missao .foto:first-child{transform:none}.missao .foto:last-child{transform:translateY(28px)}
+  .mesa{height:auto;min-height:0;padding-block:72px 48px}
+  .mesa-top{position:relative;top:0}.mesa-top .wrap{gap:var(--s2)}
+  .mesa canvas{position:relative;inset:auto;height:380px;display:block}
+  .lugar{position:relative;left:auto;bottom:auto;margin:0 var(--gut);width:auto}
+  .assentos{display:none}
+  .portas{height:auto;overflow:visible;background:none;box-shadow:none;border-radius:0;display:grid;gap:16px}
+  .porta{position:relative;width:100%;height:340px;transform:none;border-radius:24px;box-shadow:none}
+  .porta-bt{display:none}.porta-v{display:none}
+  .porta-c{opacity:1;transform:none;left:26px;right:26px;bottom:26px}.porta-c p{font-size:17px}
+  .zig::before{display:none}
+  .passo,.passo:nth-child(even){grid-template-columns:1fr}
+  .passo .pto{display:none}
+  .passo .foto,.passo:nth-child(n) .foto,.passo:nth-child(n)>div:last-child{grid-column:1;grid-row:auto;text-align:left}
+  .passo:nth-child(even) p{margin-left:0}
+  .passo>div:last-child{padding:20px 4px}
+  .passo .foto{height:240px}
+  .quadro{width:min(80vw,340px);margin-right:18px}.quadro .foto{height:320px}
+  .valores{grid-template-columns:1fr;gap:var(--s3)}
+  .cta>.foto::after{background:linear-gradient(to top,rgba(15,27,61,.97) 40%,rgba(15,27,61,.74))}
+}
+@media (max-width:420px){.nav .btn{padding:0 16px;font-size:15px}.acoes .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  @keyframes chega{from{opacity:0}} @keyframes sobe{from{opacity:0}}
+}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a href="#topo" aria-label="Cohen Wealth, início"><img src="cohen-wealth-logo-branco.svg" alt="Cohen Wealth" width="167" height="52"></a>
+  <nav class="nav-links" aria-label="Principal">
+    <a class="lk" href="#conselho">Conselho familiar</a>
+    <a class="lk" href="#especialidades">Especialidades</a>
+    <a class="lk" href="#estrategia">Estratégia</a>
+    <a class="lk" href="#fundador">Fundador</a>
+    <a class="btn btn-linha" href="#contato">Agendar conversa</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="hero" id="topo">
+  <div class="wrap hero-in">
+    <svg class="letra" viewBox="0 0 200 200" role="img" aria-label="Letra C do logo Cohen Wealth formada por cinco fotografias: família, Rio de Janeiro, gerações, ponte em Lisboa e uma reunião à mesa">
+      <defs>
+        <clipPath id="c0"><path d="M180.8,151.84A96 96 0 0 1 104.5,195.89L104.5,146.78A47 47 0 0 0 138.27,127.29Z"/></clipPath>
+        <clipPath id="c1"><path d="M95.5,195.89A96 96 0 0 1 19.2,151.84L61.73,127.29A47 47 0 0 0 95.5,146.78Z"/></clipPath>
+        <clipPath id="c2"><path d="M14.7,144.05A96 96 0 0 1 14.7,55.95L57.23,80.51A47 47 0 0 0 57.23,119.49Z"/></clipPath>
+        <clipPath id="c3"><path d="M19.2,48.16A96 96 0 0 1 95.5,4.11L95.5,53.22A47 47 0 0 0 61.73,72.71Z"/></clipPath>
+        <clipPath id="c4"><path d="M104.5,4.11A96 96 0 0 1 180.8,48.16L138.27,72.71A47 47 0 0 0 104.5,53.22Z"/></clipPath>
+        <linearGradient id="vz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1b3d" stop-opacity="0"/><stop offset="1" stop-color="#0f1b3d" stop-opacity=".38"/></linearGradient>
+      </defs>
+      <g class="e" style="--i:0;--dx:.5;--dy:-.87"><g class="s" clip-path="url(#c4)"><image href="img/familia-tres-geracoes.jpg" x="88" y="0" width="120" height="76" preserveAspectRatio="xMidYMid slice"/><rect x="100" width="90" height="80" fill="url(#vz)"/></g></g>
+      <g class="e" style="--i:1;--dx:-.5;--dy:-.87"><g class="s" clip-path="url(#c3)"><image href="img/baia-guanabara.jpg" x="-6" y="0" width="112" height="76" preserveAspectRatio="xMidYMid slice"/><rect width="100" height="80" fill="url(#vz)"/></g></g>
+      <g class="e" style="--i:2;--dx:-1;--dy:0"><g class="s" clip-path="url(#c2)"><image href="img/avo-neta.jpg" x="-4" y="48" width="70" height="104" preserveAspectRatio="xMidYMid slice"/><rect y="50" width="70" height="100" fill="url(#vz)"/></g></g>
+      <g class="e" style="--i:3;--dx:-.5;--dy:.87"><g class="s" clip-path="url(#c1)"><image href="img/ponte-tejo.jpg" x="4" y="122" width="114" height="78" preserveAspectRatio="xMidYMid slice"/><rect y="120" width="100" height="80" fill="url(#vz)"/></g></g>
+      <g class="e" style="--i:4;--dx:.5;--dy:.87"><g class="s" clip-path="url(#c0)"><image href="img/reuniao-mesa.jpg" x="78" y="120" width="136" height="80" preserveAspectRatio="xMidYMid slice"/><rect x="100" y="120" width="90" height="80" fill="url(#vz)"/></g></g>
+    </svg>
+    <div class="hero-tx">
+      <p class="selo">Escritório Wealth Powered by AWT</p>
+      <h1 class="t-xl">Patrimônio que transcende gerações</h1>
+      <p class="lead">Planejamento financeiro e patrimonial para famílias e empresas com vida financeira no Brasil e no exterior, do primeiro diagnóstico à formação do conselho familiar.</p>
+      <div class="acoes"><a class="btn btn-ceu" href="#contato">Agendar conversa</a><a class="btn btn-linha" href="#estrategia">Conhecer o atendimento</a></div>
+    </div>
+  </div>
+  <div class="aviso claro"><div class="wrap">
+    <p>A Cohen Wealth integra o ecossistema da AWT Alliance S.A. e atua em educação financeira e planejamento financeiro e patrimonial. Serviços sujeitos a regulação são prestados pelas empresas do AWT Group devidamente habilitadas para cada atividade. A administração e gestão de carteiras de valores mobiliários é realizada pela AWT Consultoria e Administração de Valores Mobiliários Ltda., CNPJ 35.137.445/0001-00, registrada perante a CVM.</p>
+    <p>Consulte os <a href="https://www.awtgroup.com.br" target="_blank" rel="noopener">Avisos Legais e Regulatórios do AWT Group</a>: www.awtgroup.com.br</p>
+  </div></div>
+</section>
+
+<section class="missao claro">
+  <figure class="foto"><img src="img/pai-filho.jpg" alt="Pai e filho de mãos dadas na beira do mar" loading="lazy"></figure>
+  <div class="missao-tx">
+    <h2 class="t-l">Decisões de família pedem mais do que uma boa planilha</h2>
+    <p>Nossa missão é ser garantidor de tranquilidade, confiança e serviços integrados que asseguram e protegem as decisões estratégicas de famílias e negócios no dia a dia. Contabilidade, sucessão e vida financeira passam a ser conversadas no mesmo lugar.</p>
+  </div>
+  <figure class="foto"><img src="img/arvore.jpg" alt="Árvore antiga de galhos largos atravessada pela luz" loading="lazy"></figure>
+</section>
+
+<section class="mesa" id="conselho" aria-label="A mesa do conselho familiar">
+  <div id="fundos" aria-hidden="true"></div>
+  <div class="mesa-top"><div class="wrap">
+    <h2 class="t-l">Quem se senta à mesa do conselho familiar</h2>
+    <p>O conselho reúne quem construiu, quem vai continuar e quem apoia tecnicamente cada decisão. Ajudamos a sua família a formar o dela.</p>
+  </div></div>
+  <canvas id="cena" aria-label="Mesa de conselho em três dimensões. Arraste para girar."></canvas>
+  <div class="lugar">
+    <div class="lugar-pilha" id="lugares" aria-live="polite"></div>
+    <div class="lugar-nav">
+      <button class="seta" id="ant" aria-label="Lugar anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="seta" id="prox" aria-label="Próximo lugar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="assentos" id="assentos"></div>
+</section>
+
+<section class="esp claro" id="especialidades"><div class="wrap">
+  <div class="cab"><h2 class="t-l">Cinco frentes, um só planejamento</h2><p>Cada frente é pensada em conjunto com as outras, para que uma decisão no exterior converse com a sucessão e com o caixa da empresa.</p></div>
+  <div class="portas" id="portas">
+    <article class="porta on"><div class="foto" style="--tom:#9db6e6"><img src="img/rio-azul.jpg" alt="Vista aérea da Baía de Guanabara" loading="lazy"></div><div class="porta-v" aria-hidden="true"><span>Para investimentos</span></div><div class="porta-c"><h3 class="t-l">Planejamento para investimentos</h3><p>Estratégias para acumular, proteger e multiplicar seu patrimônio.</p></div><button class="porta-bt" aria-label="Abrir Planejamento para investimentos"></button></article>
+    <article class="porta"><div class="foto" style="--tom:#e0a98c"><img src="img/lisboa.jpg" alt="Telhados de Lisboa com o rio ao fundo" loading="lazy"></div><div class="porta-v" aria-hidden="true"><span>Internacional / Offshore</span></div><div class="porta-c"><h3 class="t-l">Internacional /&nbsp;Offshore</h3><p>Estratégias para diversificação geográfica e proteção em moeda forte.</p></div><button class="porta-bt" aria-label="Abrir Internacional / Offshore"></button></article>
+    <article class="porta"><div class="foto" style="--tom:#d99aa2"><img src="img/assinatura.jpg" alt="Mãos assinando documentos sobre a mesa" loading="lazy"></div><div class="porta-v" aria-hidden="true"><span>Sucessório e Holding</span></div><div class="porta-c"><h3 class="t-l">Sucessório e Holding</h3><p>Estratégias para desenhar estruturas societárias e perpetuar legado.</p></div><button class="porta-bt" aria-label="Abrir Sucessório e Holding"></button></article>
+    <article class="porta"><div class="foto" style="--tom:#8fc4bb"><img src="img/porto.jpg" alt="Navio de contêineres atracado em um porto" loading="lazy"></div><div class="porta-v" aria-hidden="true"><span>Câmbio e Hedge</span></div><div class="porta-c"><h3 class="t-l">Câmbio e Hedge</h3><p>Estratégias para proteção patrimonial contra oscilações cambiais.</p></div><button class="porta-bt" aria-label="Abrir Câmbio e Hedge"></button></article>
+    <article class="porta"><div class="foto" style="--tom:#dcc08c"><img src="img/casa.jpg" alt="Casa de madeira e pedra com jardim" loading="lazy"></div><div class="porta-v" aria-hidden="true"><span>Previdência</span></div><div class="porta-c"><h3 class="t-l">Previdência</h3><p>Estratégias para conquistar eficiência tributária e sucessória.</p></div><button class="porta-bt" aria-label="Abrir Previdência"></button></article>
+  </div>
+  <p class="nota">A Cohen Wealth organiza o planejamento e facilita o acesso às soluções. Operações de câmbio, crédito, previdência e valores mobiliários são realizadas pelas instituições habilitadas para cada atividade.</p>
+</div></section>
+
+<section class="estr claro" id="estrategia"><div class="wrap">
+  <div class="estr-cab"><h2 class="t-l">Uma única estratégia de planejamento</h2><p>Quatro etapas, sempre com o mesmo ponto de contato.</p></div>
+  <ol class="zig" id="zig">
+    <li class="passo"><div class="foto"><img src="img/equipe-mesa.jpg" alt="Grupo conversando ao redor de uma mesa de madeira" loading="lazy"></div><span class="pto"></span><div><h3 class="t-m">Compreender</h3><p>Ouvimos a família e a empresa para conhecer a estrutura atual, os compromissos no Brasil e no exterior e o que cada pessoa espera.</p></div></li>
+    <li class="passo"><div class="foto" style="--tom:#dcb59c"><img src="img/mesa-de-cima.jpg" alt="Família e equipe organizando documentos, vista de cima" loading="lazy"></div><span class="pto"></span><div><h3 class="t-m">Organizar</h3><p>Reunimos contas, empresas, imóveis e documentos em uma visão única, e colocamos as prioridades em ordem.</p></div></li>
+    <li class="passo"><div class="foto" style="--tom:#a8cdc4"><img src="img/caneta.jpg" alt="Caneta tinteiro sobre uma carta" loading="lazy"></div><span class="pto"></span><div><h3 class="t-m">Conectar</h3><p>Apresentamos os profissionais e as empresas habilitadas do AWT Group para cada necessidade jurídica, cambial, previdenciária ou financeira.</p></div></li>
+    <li class="passo"><div class="foto"><img src="img/mesa-conselho.jpg" alt="Mesa de reunião com cadeiras de couro" loading="lazy"></div><span class="pto"></span><div><h3 class="t-m">Acompanhar</h3><p>Voltamos à mesa com regularidade para rever objetivos, preparar os sucessores e ajustar o plano quando a vida muda.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="pub">
+  <div class="wrap"><div class="cab"><h2 class="t-l">Para quem tem história em mais de um lugar</h2><p>Atendemos famílias e empresas com patrimônio entre R$&nbsp;500&nbsp;mil e R$&nbsp;2&nbsp;milhões e movimentação financeira no Brasil e no exterior.</p></div></div>
+  <div class="faixa" id="faixa"><div class="trilho">
+    <article class="quadro" style="--l:400px"><div class="foto"><img draggable="false" style="object-position:50% 25%" src="img/familia-jardim.jpg" alt="Família com quatro crianças em um jardim"></div><h3 class="t-m">Famílias</h3><p>Que querem preparar a próxima geração com calma e com todos na conversa.</p></article>
+    <article class="quadro" style="--l:340px"><div class="foto"><img draggable="false" src="img/artesao.jpg" alt="Artesão experiente trabalhando a madeira em sua oficina"></div><h3 class="t-m">Empresas</h3><p>Em que o negócio e a casa dividem as mesmas decisões.</p></article>
+    <article class="quadro" style="--l:520px"><div class="foto"><img draggable="false" src="img/ponte-tejo.jpg" alt="Ponte 25 de Abril sobre o rio Tejo, em Lisboa"></div><h3 class="t-m">Brasil e exterior</h3><p>Com renda, bens ou familiares em mais de um país.</p></article>
+    <article class="quadro" style="--l:560px"><div class="foto"><img draggable="false" src="img/sala-janela.jpg" alt="Sala com mesa longa de madeira e vista para a cidade"></div><h3 class="t-m">Conselhos em formação</h3><p>Que precisam criar regras, papéis e um calendário de encontros.</p></article>
+  </div></div>
+</section>
+
+<section class="fund claro" id="fundador"><div class="wrap">
+  <div class="fund-g">
+    <figure class="foto retrato"><img src="img/flavio-cohen.jpg" alt="Flavio Cohen, fundador da Cohen Wealth" loading="lazy"></figure>
+    <div><h2 class="nome"><span>Flavio</span><span>Cohen</span></h2>
+    <div class="fund-tx">
+      <p class="t-m">Contador e fundador da Cohen Wealth</p>
+      <p>São quase duas décadas acompanhando transformações financeiras de perto, dentro da rotina de famílias e empresas.</p>
+      <p>Registrado no CRC-RJ sob o número 132374/O-5, Flavio tem a certificação Profit First Professionals, voltada à organização financeira de empresas.</p>
+      <a class="btn btn-navy" href="#contato">Agendar conversa</a>
+    </div></div>
+  </div>
+  <div class="tripe">
+    <div class="visao"><h3 class="t-m">Nossa visão</h3><p>Ser uma empresa com presença internacional de serviços integrados, reconhecida pela confiança e capacidade de apoiar nas decisões e proteger o patrimônio de famílias e negócios onde quer que estejam.</p></div>
+    <div class="valores">
+      <div><h3 class="t-m">Confiança</h3><p>Conversas francas e responsabilidades claras.</p></div>
+      <div><h3 class="t-m">Acompanhamento</h3><p>Presença constante, não só na hora da decisão.</p></div>
+      <div><h3 class="t-m">Integração</h3><p>Família, empresa e especialistas na mesma mesa.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="cta" id="contato">
+  <div class="foto"><img src="img/familia-tres-geracoes.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="cta-tx"><h2 class="t-xl">O próximo lugar à mesa é da sua família</h2>
+      <p>Preencha o formulário e a mensagem chega pronta ao WhatsApp do Flavio Cohen. Você só confere e envia.</p></div>
+    <form class="pauta claro" id="pauta" novalidate>
+      <h3 class="t-m">Agende uma conversa</h3>
+      <div class="campo"><label for="fNome">Seu nome</label>
+        <input class="inp" id="fNome" name="nome" type="text" autocomplete="name" maxlength="80" required aria-describedby="eNome">
+        <p class="erro" id="eNome" role="alert" hidden>Digite seu nome para o Flavio saber com quem vai falar.</p></div>
+      <fieldset class="campo"><legend>Para quem é o planejamento</legend>
+        <div class="seg"><label><input type="radio" name="quem" value="para a minha família" checked><span>Família</span></label><label><input type="radio" name="quem" value="para a minha empresa"><span>Empresa</span></label><label><input type="radio" name="quem" value="para a minha família e a minha empresa"><span>Os dois</span></label></div></fieldset>
+      <div class="campo"><label for="fAssunto">Assunto</label>
+        <select class="inp" id="fAssunto" name="assunto">
+          <option value="o planejamento patrimonial">Planejamento patrimonial</option>
+          <option value="a formação do conselho familiar">Formação do conselho familiar</option>
+          <option value="o planejamento para investimentos">Planejamento para investimentos</option>
+          <option value="soluções internacionais e offshore">Internacional / Offshore</option>
+          <option value="o planejamento sucessório e a holding">Sucessório e Holding</option>
+          <option value="câmbio e hedge">Câmbio e Hedge</option>
+          <option value="a previdência">Previdência</option>
+        </select></div>
+      <fieldset class="campo"><legend>Melhor período <small>(opcional)</small></legend>
+        <div class="seg"><label><input type="radio" name="periodo" value="pela manhã"><span>Manhã</span></label><label><input type="radio" name="periodo" value="à tarde"><span>Tarde</span></label><label><input type="radio" name="periodo" value="à noite"><span>Noite</span></label></div></fieldset>
+      <div class="campo"><label for="fMsg">Quer adiantar algo? <small>(opcional)</small></label>
+        <textarea class="inp" id="fMsg" name="mensagem" rows="2" maxlength="400"></textarea></div>
+      <div class="previa"><b>Mensagem que será enviada</b><p id="previa"></p></div>
+      <a class="btn btn-navy envia" id="envia" href="https://wa.me/5521981967609" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <button type="submit" hidden></button>
+      <p class="priv">O site não guarda seus dados.</p>
+      <div class="feito" id="feito" role="status" hidden><p><b>Abrimos o WhatsApp com a sua mensagem.</b> Confira e toque em enviar.</p>
+        <p><a id="denovo" href="https://wa.me/5521981967609" target="_blank" rel="noopener">Abrir de novo</a> <button type="button" id="copia">Copiar mensagem</button></p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="rod"><div class="wrap">
+  <div class="rod-g">
+    <div><img src="cohen-wealth-logo-branco.svg" alt="Cohen Wealth" width="212" height="66"><p style="margin-top:18px">Escritório Wealth Powered by AWT</p></div>
+    <ul><li><a href="#conselho">Conselho familiar</a></li><li><a href="#especialidades">Especialidades</a></li><li><a href="#estrategia">Estratégia</a></li><li><a href="#fundador">Fundador</a></li></ul>
+    <ul><li><a data-wa href="https://wa.me/5521981967609">+55 (21) 98196-7609</a></li><li style="overflow-wrap:anywhere">flaviocohen.contabilidade@cohengroup.com.br</li></ul>
+  </div>
+  <div class="av">
+    <p>A Cohen Wealth integra o ecossistema da AWT Alliance S.A. e atua em educação financeira e planejamento financeiro e patrimonial. Serviços sujeitos a regulação são prestados pelas empresas do AWT Group devidamente habilitadas para cada atividade. A administração e gestão de carteiras de valores mobiliários é realizada pela AWT Consultoria e Administração de Valores Mobiliários Ltda., CNPJ 35.137.445/0001-00, registrada perante a CVM.</p>
+    <p>Consulte os <a href="https://www.awtgroup.com.br" target="_blank" rel="noopener">Avisos Legais e Regulatórios do AWT Group</a>: www.awtgroup.com.br</p>
+  </div>
+</div></footer>
+
+<script>
+const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/5521981967609?text='+encodeURIComponent('Olá, Flavio. Conheci a Cohen Wealth pelo site e gostaria de agendar uma conversa.');a.target='_blank';a.rel='noopener'});
+
+/* formulário: monta a mensagem e abre o WhatsApp do Flavio */
+{
+  const q=i=>document.getElementById(i),fo=q('pauta'),no=q('fNome'),er=q('eNome');
+  const marc=n=>(fo.querySelector('input[name="'+n+'"]:checked')||{}).value;
+  const msg=()=>{const nome=no.value.trim().replace(/\s+/g,' '),per=marc('periodo'),ex=q('fMsg').value.trim();
+    return 'Olá, Flavio! Tudo bem? '+(nome?'Aqui é '+nome+'. ':'')+'Conheci a Cohen Wealth pelo site e gostaria de agendar uma conversa sobre '+q('fAssunto').value+', '+marc('quem')+'.'+(per?' O melhor período para mim é '+per+'.':'')+(ex?'\n\n'+ex:'')};
+  const sinc=()=>{const m=msg(),u='https://wa.me/5521981967609?text='+encodeURIComponent(m);q('previa').textContent=m;q('envia').href=q('denovo').href=u};
+  fo.addEventListener('input',()=>{sinc();if(no.value.trim().length>1){no.removeAttribute('aria-invalid');er.hidden=true}});
+  q('envia').addEventListener('click',e=>{sinc();if(no.value.trim().length<2){e.preventDefault();no.setAttribute('aria-invalid','true');er.hidden=false;no.focus();return}setTimeout(()=>q('feito').hidden=false,400)});
+  fo.addEventListener('submit',e=>{e.preventDefault();q('envia').click()});
+  q('copia').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(msg());b.textContent='Mensagem copiada'}catch{b.textContent='Não foi possível copiar'}});
+  sinc();
+}
+
+/* marcos da estratégia: o C do logo se completa a cada etapa */
+{
+  const seg=['M104.5,4.11A96 96 0 0 1 180.8,48.16L138.27,72.71A47 47 0 0 0 104.5,53.22Z','M19.2,48.16A96 96 0 0 1 95.5,4.11L95.5,53.22A47 47 0 0 0 61.73,72.71Z','M14.7,144.05A96 96 0 0 1 14.7,55.95L57.23,80.51A47 47 0 0 0 57.23,119.49Z','M95.5,195.89A96 96 0 0 1 19.2,151.84L61.73,127.29A47 47 0 0 0 95.5,146.78Z','M180.8,151.84A96 96 0 0 1 104.5,195.89L104.5,146.78A47 47 0 0 0 138.27,127.29Z'];
+  document.querySelectorAll('#zig .pto').forEach((p,i)=>{p.innerHTML='<svg viewBox="0 0 200 200" aria-hidden="true">'+seg.map((d,k)=>`<path d="${d}" fill="#0f1b3d" opacity="${k<=i+(i===3?1:0)?1:.2}"/>`).join('')+'</svg>'});
+}
+
+/* portas de correr */
+{
+  const box=document.getElementById('portas'),ps=[...box.children];let at=0;
+  const pos=()=>{const w=box.clientWidth,f=Math.min(108,w*.09),ab=w-f*(ps.length-1);box.style.setProperty('--aberta',ab+'px');box.style.setProperty('--fresta',f+'px');
+    ps.forEach((p,i)=>{p.style.setProperty('--x',innerWidth>960?(i*f+(i>at?ab-f:0))+'px':'0px');p.classList.toggle('on',i===at);p.querySelector('button').setAttribute('aria-expanded',i===at)})};
+  ps.forEach((p,i)=>{const b=p.querySelector('button');b.onclick=()=>{at=i;pos()};b.onfocus=()=>{if(b.matches(':focus-visible')){at=i;pos()}}});
+  addEventListener('resize',pos);pos();
+}
+
+/* faixa infinita por arrasto */
+{
+  const f=document.getElementById('faixa'),t=f.firstElementChild,base=[...t.children];
+  for(let k=0;k<2;k++)base.forEach(e=>{const c=e.cloneNode(true);c.setAttribute('aria-hidden','true');t.append(c)});
+  let x=0,v=0,larg=1,pega=false,ux=0,ut=0,vis=false;const deriva=calmo?-.22:-.5;
+  const med=()=>{larg=t.children[base.length].offsetLeft-t.children[0].offsetLeft};med();addEventListener('resize',med);
+  f.onpointerdown=e=>{pega=true;ux=e.clientX;ut=e.timeStamp;v=0;f.setPointerCapture(e.pointerId);f.classList.add('pega')};
+  f.onpointermove=e=>{if(!pega)return;const d=e.clientX-ux;x+=d;v=d/Math.max(1,e.timeStamp-ut)*16;ux=e.clientX;ut=e.timeStamp};
+  f.onpointerup=f.onpointercancel=()=>{pega=false;f.classList.remove('pega')};
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(f);
+  (function q(){requestAnimationFrame(q);if(!vis)return;if(!pega){v*=.95;x+=v+deriva}x=((x%larg)-larg)%larg;t.style.transform=`translate3d(${x}px,0,0)`})();
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const L=[
+ ['Fundadores','Quem construiu o patrimônio define os valores e os limites que vão orientar as próximas decisões.','#182a5e','#0f1b3d'],
+ ['Sucessores','A próxima geração participa cedo, aprende a história da família e assume responsabilidades aos poucos.','#1f5a55','#123430'],
+ ['Empresa da família','O negócio tem voz própria, para que o caixa da empresa e o da casa não se confundam.','#74303a','#3d161e'],
+ ['Especialistas habilitados','Profissionais jurídicos, tributários e cambiais do ecossistema AWT entram quando o tema pede.','#3c5f96','#1b3159'],
+ ['Cohen Wealth','Prepara a pauta, organiza as informações, registra o que foi decidido e acompanha os próximos passos.','#8a5430','#472817'],
+ ['O lugar aberto','Toda mesa guarda uma cadeira para quem ainda vai chegar. É por ela que o planejamento existe.','#4a4778','#25234a']];
+const $=i=>document.getElementById(i);
+$('fundos').innerHTML=L.map(l=>`<div class="fundo" style="background:radial-gradient(55% 55% at 55% 58%,${l[2]},transparent 78%),${l[3]}"></div>`).join('');
+$('lugares').innerHTML=L.map(l=>`<div><h3 class="t-m">${l[0]}</h3><p>${l[1]}</p></div>`).join('');
+$('assentos').innerHTML=L.map(l=>`<button type="button">${l[0]}</button>`).join('');
+let ativo=-1;
+function mostra(i){if(i===ativo)return;ativo=i;[$('fundos'),$('lugares')].forEach(p=>[...p.children].forEach((c,k)=>c.classList.toggle('on',k===i)));[...$('assentos').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
+mostra(0);
+
+const cv=$('cena'),P=Math.PI*2/6;
+let rot=0,alvo=0,vel=0,pega=false,ux=0,livre=false;
+const vai=d=>{alvo=Math.round(alvo/P)*P+d*P;livre=false;vel=0};
+$('prox').onclick=()=>vai(-1);$('ant').onclick=()=>vai(1);
+[...$('assentos').children].forEach((b,i)=>b.onclick=()=>{let d=((i-ativo)%6+6)%6;if(d>3)d-=6;vai(-d)});
+
+try{
+ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.02;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+ const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,100);
+ const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+ const sol=new THREE.DirectionalLight(0xfff0dc,2.6);sol.position.set(-5,9,4);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);sol.shadow.radius=7;sol.shadow.bias=-.0004;
+ Object.assign(sol.shadow.camera,{left:-5,right:5,top:5,bottom:-5});S.add(sol);
+ const chao=new THREE.Mesh(new THREE.CircleGeometry(14,64),new THREE.ShadowMaterial({opacity:.36}));chao.rotation.x=-Math.PI/2;chao.receiveShadow=true;S.add(chao);
+
+ /* madeira gerada em canvas */
+ const c=document.createElement('canvas');c.width=c.height=1024;const g=c.getContext('2d');g.fillStyle='#7a4a2c';g.fillRect(0,0,1024,1024);
+ for(let i=0;i<520;i++){const y=Math.random()*1024,a=Math.random();g.strokeStyle=a>.5?`rgba(48,22,10,${.06+Math.random()*.2})`:`rgba(206,142,92,${.04+Math.random()*.13})`;g.lineWidth=.6+Math.random()*3.4;g.beginPath();g.moveTo(0,y);const k=Math.random()*18,f=Math.random()*6;for(let x=0;x<=1024;x+=32)g.lineTo(x,y+Math.sin(x/150+f)*k+Math.sin(x/47+f)*1.6);g.stroke()}
+ const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(.36,.36);tx.anisotropy=8;
+ const mad=new THREE.MeshPhysicalMaterial({map:tx,roughness:.36,clearcoat:.45,clearcoatRoughness:.22});
+ const esc=new THREE.MeshStandardMaterial({color:0x2c1a12,roughness:.5});
+ const met=new THREE.MeshStandardMaterial({color:0xc4ccd9,metalness:1,roughness:.22});
+ const couro=new THREE.MeshPhysicalMaterial({color:0x7d3f22,roughness:.46,sheen:.3});
+ const azul=new THREE.MeshPhysicalMaterial({color:0xa9c6ee,roughness:.55,sheen:.6});
+ const papel=new THREE.MeshStandardMaterial({color:0xf4f6fa,roughness:.8}),pasta=new THREE.MeshStandardMaterial({color:0x0f1b3d,roughness:.5});
+
+ const sala=new THREE.Group();S.add(sala);
+ const ob=(geo,m,x=0,y=0,z=0,pai=sala)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;pai.add(o);return o};
+ /* tampo: cinco segmentos, igual ao logo. lugar i fica no ângulo i*60°, com 0 voltado para a câmera */
+ const Re=1.72,Ri=.84,gap=.075,H=P/2;
+ const ang=i=>Math.PI/2-i*P; /* no plano xz */
+ const segm=(a,re,ri,h)=>{const s=new THREE.Shape(),oe=Math.asin(gap/2/re),oi=Math.asin(gap/2/ri);
+  s.absarc(0,0,re,a-H+oe,a+H-oe,false);s.absarc(0,0,ri,a+H-oi,a-H+oi,true);s.closePath();
+  return new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:true,bevelSize:.018,bevelThickness:.018,bevelSegments:3,curveSegments:40})};
+ const cadeiras=[];
+ for(let i=0;i<6;i++){
+  const a=ang(i),ct=Math.cos(a),st=Math.sin(a);
+  if(i<5){
+   const t=ob(segm(-a,Re,Ri,.085),mad,0,.8,0);t.rotation.x=-Math.PI/2;
+   const b=ob(segm(-a,1.42,1.12,.74),esc,0,.03,0);b.rotation.x=-Math.PI/2;
+   const p=new THREE.Group();p.position.set(ct*1.36,.905,st*1.36);p.rotation.y=-a+Math.PI/2;sala.add(p);
+   ob(new RoundedBoxGeometry(.46,.022,.32,3,.01),pasta,0,.011,0,p);ob(new THREE.BoxGeometry(.38,.008,.26),papel,.01,.027,0,p);
+   const cn=ob(new THREE.CylinderGeometry(.009,.009,.25,12),met,.3,.012,0,p);cn.rotation.x=Math.PI/2;
+  }
+  const q=new THREE.Group(),m=i===5?azul:couro;q.userData={ct,st,d:2.12};q.rotation.y=-a+Math.PI/2;sala.add(q);cadeiras.push(q);
+  /* cadeira: +z local aponta para fora da mesa */
+  ob(new RoundedBoxGeometry(.64,.13,.6,5,.06),m,0,.53,0,q);
+  const e=ob(new RoundedBoxGeometry(.62,.66,.1,5,.05),m,0,.96,.33,q);e.rotation.x=.16;
+  for(const s of[-1,1]){const br=ob(new RoundedBoxGeometry(.05,.045,.46,3,.02),esc,s*.36,.78,.04,q);br.castShadow=true;ob(new THREE.CylinderGeometry(.014,.014,.28,10),met,s*.36,.64,-.12,q);ob(new THREE.CylinderGeometry(.014,.014,.28,10),met,s*.36,.64,.2,q)}
+  ob(new THREE.CylinderGeometry(.032,.032,.42,14),met,0,.27,0,q);
+  for(let k=0;k<5;k++){const z=k*Math.PI*2/5,r=ob(new RoundedBoxGeometry(.31,.035,.05,2,.015),met,Math.cos(z)*.155,.05,Math.sin(z)*.155,q);r.rotation.y=-z}
+ }
+ cv.addEventListener('pointerdown',e=>{pega=true;ux=e.clientX;vel=0;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!pega)return;const d=(e.clientX-ux)*.0062;alvo+=d;vel=d;ux=e.clientX});
+ const solta=()=>{if(!pega)return;pega=false;livre=true};cv.addEventListener('pointerup',solta);cv.addEventListener('pointercancel',solta);
+ function tam(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;const mob=innerWidth<=960;
+  if(mob){cam.position.set(0,6.2,9.6);cam.lookAt(0,.45,.1);cam.fov=Math.min(37,30*Math.max(1,1.2/cam.aspect));cam.clearViewOffset()}
+  else{cam.fov=30;cam.position.set(0,6.1,10.6);cam.lookAt(0,.4,0);cam.setViewOffset(w,h,-w*.06,-h*.1,w,h)}
+  cam.updateProjectionMatrix()}
+ tam();addEventListener('resize',tam);
+ let vis=true;new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(cv);
+ let ant=performance.now();
+ (function q(t){requestAnimationFrame(q);const dt=Math.min(.05,((t||ant)-ant)/1000);ant=t||ant;if(!vis)return;
+  if(livre){alvo+=vel;vel*=.93;if(Math.abs(vel)<.004){livre=false;alvo=Math.round(alvo/P)*P}}
+  rot+=(alvo-rot)*(1-Math.exp(-dt*(pega?18:6)));sala.rotation.y=rot;
+  mostra(((Math.round(-rot/P)%6)+6)%6);
+  cadeiras.forEach((k,i)=>{const z=k.userData,al=i===ativo&&!pega?2.5:2.12;z.d+=(al-z.d)*(1-Math.exp(-dt*5));k.position.set(z.ct*z.d,0,z.st*z.d)});
+  R.render(S,cam)})();
+}catch(e){console.error(e);cv.style.display='none'}
+</script>
+</body>
+</html>
